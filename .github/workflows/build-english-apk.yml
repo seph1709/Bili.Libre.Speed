@@ -65,7 +65,7 @@ jobs:
         run: flutter build apk --release --target-platform android-arm64 --dart-define-from-file=pili_release.json --no-pub
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: english-pilibro-android-arm64
           path: build/app/outputs/flutter-apk/app-release.apk
