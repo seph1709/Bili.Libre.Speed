@@ -1,0 +1,73 @@
+name: Build English Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - english-locale
+      - main
+    paths:
+      - ".github/workflows/build-english-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: "17"
+          cache: gradle
+
+      - name: Read Flutter version
+        id: flutter-version
+        shell: bash
+        run: |
+          version=$(sed -nE "s/^[[:space:]]*flutter:[[:space:]]*['\"]?([^'\"#[:space:]]+).*/\1/p" pubspec.yaml | head -n 1)
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ steps.flutter-version.outputs.version }}
+          cache: true
+
+      - name: Apply Flutter patches
+        shell: pwsh
+        run: lib/scripts/patch.ps1 android
+
+      - name: Resolve dependencies
+        run: flutter pub get
+
+      - name: Apply media-kit Android patch
+        shell: pwsh
+        run: lib/scripts/patch_media_kit_android_decoder_lab.ps1
+
+      - name: Prepare build metadata
+        shell: pwsh
+        env:
+          BUILD_NUMBER_OVERRIDE: "0"
+          RELEASE_TAG_OVERRIDE: ""
+        run: lib/scripts/build.ps1 android
+
+      - name: Build APK
+        run: flutter build apk --release --target-platform android-arm64 --dart-define-from-file=pili_release.json --no-pub
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: english-pilibro-android-arm64
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
