@@ -372,8 +372,8 @@ abstract final class BiliDevice {
 
   static final String localeBin = base64Encode(
     Locale(
-      cLocale: LocaleIds(language: 'zh', script: 'Hans', region: 'CN'),
-      sLocale: LocaleIds(language: 'zh', script: 'Hans', region: 'CN'),
+      cLocale: LocaleIds(language: 'en', script: 'Latn', region: 'US'),
+      sLocale: LocaleIds(language: 'en', script: 'Latn', region: 'US'),
       timezone: 'Asia/Shanghai',
       utcOffset: '+08:00',
     ).writeToBuffer(),
@@ -514,11 +514,11 @@ enum BiliApp {
   /// App 接口的公共参数
   Map<String, dynamic> get commonParams => {
     'build': build,
-    'c_locale': 'zh-Hans_CN',
+    'c_locale': 'en-US',
     'channel': BiliDevice.channel,
     'mobi_app': mobiApp,
     'platform': 'android',
-    's_locale': 'zh-Hans_CN',
+    's_locale': 'en-US',
     'statistics': statistics,
   };
 }

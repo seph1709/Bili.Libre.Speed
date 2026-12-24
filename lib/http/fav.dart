@@ -582,11 +582,11 @@ abstract final class FavHttp {
     final params = {
       'build': phoneBuild,
       'version': phoneVersion,
-      'c_locale': 'zh-Hans_CN',
+      'c_locale': 'en-US',
       'channel': BiliDevice.channel,
       'mobi_app': 'android',
       'platform': 'android',
-      's_locale': 'zh-Hans_CN',
+      's_locale': 'en-US',
       'statistics': BiliApp.phone.statistics,
       'up_mid': mid,
     };

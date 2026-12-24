@@ -227,10 +227,10 @@ abstract final class SearchHttp {
         'build': phoneBuild,
         'channel': BiliDevice.channel,
         'version': phoneVersion,
-        'c_locale': 'zh-Hans_CN',
+        'c_locale': 'en-US',
         'mobi_app': 'android',
         'platform': 'android',
-        's_locale': 'zh-Hans_CN',
+        's_locale': 'en-US',
         'from': 2,
       },
     );

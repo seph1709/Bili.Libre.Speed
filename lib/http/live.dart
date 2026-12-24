@@ -200,7 +200,7 @@ abstract final class LiveHttp {
       'actionKey': 'appkey',
       'build': recommend.app.build,
       'version': recommend.app.version,
-      'c_locale': 'zh-Hans_CN',
+      'c_locale': 'en-US',
       'device': 'android',
       'device_name': BiliDevice.model,
       'device_type': 0,
@@ -213,7 +213,7 @@ abstract final class LiveHttp {
       'page': pn,
       'platform': 'android',
       if (recommend.isLogin) 'relation_page': 1,
-      's_locale': 'zh-Hans_CN',
+      's_locale': 'en-US',
       'scale': 2,
       'statistics': recommend.app.statistics,
     };
